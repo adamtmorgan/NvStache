@@ -1,6 +1,6 @@
 return {
     filetypes = { "kotlin" },
-    cmd = { "kotlin-lsp", "--stdio" },
+    cmd = { "intellij-server", "--stdio" }, -- Mason links kotlin-lsp as `intellij-server` since v271
     root_markers = {
         "settings.gradle", -- Gradle (multi-project)
         "settings.gradle.kts", -- Gradle (multi-project)

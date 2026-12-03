@@ -81,6 +81,10 @@ return {
                     },
                 },
                 scrollbar = {
+                    -- Omit the default "track" layer so only the thumb has a background
+                    layout = {
+                        columns = { { "thumb", "marks" } },
+                    },
                     thumb = {
                         highlight = { bg = "#56576f" },
                     },
