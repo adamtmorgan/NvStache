@@ -43,7 +43,6 @@ return {
 
     {
         "petertriho/nvim-scrollbar",
-        branch = "refactor/v2",
         event = { "BufReadPre", "BufNewFile" },
         dependencies = { "lewis6991/gitsigns.nvim" },
         config = function()
