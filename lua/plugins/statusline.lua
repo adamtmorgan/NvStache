@@ -508,7 +508,8 @@ return {
             update = {
                 "BufEnter",
                 "BufLeave",
-                "BufModifiedSet",
+                -- Nvim 0.13 removed BufModifiedSet; 'modified' changes now fire OptionSet
+                "OptionSet",
                 "ModeChanged",
             },
         }
