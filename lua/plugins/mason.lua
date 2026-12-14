@@ -45,6 +45,7 @@ return {
             { name = "glsl_analyzer" }, -- webgl
             { name = "wgsl-analyzer" }, -- webgpu
             -- QML: use system qmlls6 (qt6-declarative), not Mason's nightly build
+            -- Lean 4: `lake serve` comes from the mise-managed toolchain (Mason only has Lean 3)
 
             -- Formatting
             { name = "prettierd" }, -- Formatting for various common filetypes

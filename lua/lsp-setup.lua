@@ -13,6 +13,7 @@ vim.lsp.enable({
     "lua_ls",
     "ty",
     "kotlin_lsp",
+    "leanls",
     "qmlls",
     "rnix",
     "sqlls",

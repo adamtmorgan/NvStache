@@ -5,6 +5,21 @@ return {
         event = { "BufReadPost", "BufNewFile" },
         build = ":TSUpdate",
         config = function()
+            -- Custom parsers not in nvim-treesitter's registry. Must be registered
+            -- before nvim-treesitter.parsers loads (it fires User TSUpdate on load).
+            vim.api.nvim_create_autocmd("User", {
+                pattern = "TSUpdate",
+                callback = function()
+                    -- Lean 4 (experimental); the repo ships its own Neovim queries
+                    require("nvim-treesitter.parsers").lean = {
+                        install_info = {
+                            url = "https://github.com/Julian/tree-sitter-lean",
+                            queries = "queries",
+                        },
+                    }
+                end,
+            })
+
             local ensure_installed = {
                 -- Programming/styling languages
                 "jsdoc",
@@ -27,6 +42,7 @@ return {
                 "kotlin",
                 "java",
                 "arduino",
+                "lean",
 
                 -- Data
                 "sql",
