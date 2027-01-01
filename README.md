@@ -53,6 +53,10 @@ This is now required to be installed separately per [nvim-treesitter requirement
 
 Nodejs must be globally installed for this config to work. This is because Node is required to run some LSPs, linters, formatters, etc. [Mason](https://github.com/mason-org/mason.nvim) manages these automatically, but they still won't run unless Node is available.
 
+#### nixd (NixOS only)
+
+For Nix files, install `nixd` and `nixfmt` from nixpkgs. Without `nixd`, this config falls back to Mason's `nil`, which needs a working Rust toolchain (`cargo`) to build. Without `nixfmt`, Mason installs it.
+
 #### ripgrep and fd
 
 Do yourself a favor and install [ripgrep](https://github.com/BurntSushi/ripgrep) (for live-grep) and [fd](https://github.com/sharkdp/fd) (for file searching).

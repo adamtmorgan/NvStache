@@ -7,6 +7,9 @@
 return {
     "williamboman/mason.nvim",
     config = function()
+        -- Checked before setup, which puts Mason's own packages on the PATH
+        local has_system_nixfmt = vim.fn.executable("nixfmt") == 1
+
         require("mason").setup()
 
         -- Checks listed packages and installs them
@@ -39,7 +42,6 @@ return {
             { name = "dockerfile-language-server" }, -- docker
             { name = "docker-compose-language-service" }, -- docker compose
             { name = "terraform-ls" }, -- terraform
-            { name = "rnix-lsp" }, -- nix
             { name = "graphql-language-service-cli" }, -- graphql
             { name = "buf" }, -- gRPC/Protobuf
             { name = "glsl_analyzer" }, -- webgl
@@ -58,6 +60,15 @@ return {
             -- Hybrid
             { name = "ruff" }, -- Python linting and formatting
         }
+
+        -- Nix: prefer system packages, and only use Mason for what's missing.
+        -- nixd isn't in Mason's registry, so nil is the fallback LSP (built with cargo).
+        if vim.fn.executable("nixd") == 0 then
+            table.insert(ensure_installed, { name = "nil" })
+        end
+        if not has_system_nixfmt then
+            table.insert(ensure_installed, { name = "nixfmt" })
+        end
 
         -- Ensure packages are installed and up to date
         registry.refresh(function()

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 # Creates symlinks from repo into their default locations in `~` and `~/.config`.
 
@@ -10,7 +10,7 @@ function try_link() {
     sourcePath=$2
     destinationPath=$3
 
-    if [ ! -f "$sourcePath" ]; then
+    if [ ! -e "$sourcePath" ]; then
         echo "Config for $configName not found."
     elif [ ! -e "$destinationPath" ]; then
         ln -s "$sourcePath" "$destinationPath"
@@ -23,7 +23,7 @@ function try_link() {
         mv "$destinationPath" "$destinationPath.bak"
         ln -s "$sourcePath" "$destinationPath"
         echo "Expected symlink path for $configName already has a file. Moved file to $destinationPath.bak and replaced with symlink."
-    elif [ -d destinationPath ]; then
+    elif [ -d "$destinationPath" ]; then
         mv "$destinationPath" "$destinationPath.bak"
         ln -s "$sourcePath" "$destinationPath"
         echo "Expected symlink path for $configName already has a directory. Moved dir to $destinationPath.bak and replaced with symlink."

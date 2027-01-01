@@ -41,6 +41,7 @@ return {
                 wgsl = { "wgsl-analyzer", lsp_format = "prefer" }, -- uses lsp
                 bash = { "shfmt" },
                 toml = { "taplo" },
+                nix = { "nixfmt" },
             },
         })
 

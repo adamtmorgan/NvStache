@@ -15,7 +15,7 @@ vim.lsp.enable({
     "kotlin_lsp",
     "leanls",
     "qmlls",
-    "rnix",
+    vim.fn.executable("nixd") == 1 and "nixd" or "nil_ls", -- nixd comes from the system, nil from Mason
     "sqlls",
     "taplo",
     "terraformls",
